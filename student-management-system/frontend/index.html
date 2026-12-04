@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <h1>🎓 Student Management System</h1>
+      <span id="mode" class="badge">Connecting…</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stats">
+      <div class="stat"><span id="statTotal">0</span><small>Total students</small></div>
+      <div class="stat"><span id="statCourses">0</span><small>Courses</small></div>
+      <div class="stat"><span id="statGpa">0.0</span><small>Average GPA</small></div>
+    </section>
+
+    <section class="card">
+      <h2 id="formTitle">Add student</h2>
+      <form id="studentForm" novalidate>
+        <div class="grid">
+          <label>Full name *<input id="name" required></label>
+          <label>Email *<input id="email" type="email" required></label>
+          <label>Phone<input id="phone" inputmode="tel"></label>
+          <label>Course *
+            <select id="course" required>
+              <option value="">Select course</option>
+              <option>Computer Science</option>
+              <option>Electronics</option>
+              <option>Mechanical</option>
+              <option>Civil</option>
+              <option>Business Administration</option>
+            </select>
+          </label>
+          <label>Year
+            <select id="year">
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+            </select>
+          </label>
+          <label>GPA (0–10)<input id="gpa" type="number" min="0" max="10" step="0.1"></label>
+        </div>
+        <p id="formError" class="error" hidden></p>
+        <div class="actions">
+          <button type="submit" id="saveBtn" class="btn primary">Add student</button>
+          <button type="button" id="cancelBtn" class="btn" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>Students</h2>
+        <input id="search" type="search" placeholder="Search name, email, course…">
+        <select id="filterCourse"><option value="">All courses</option></select>
+        <select id="sortBy">
+          <option value="name">Sort: Name</option>
+          <option value="gpa">Sort: GPA (high → low)</option>
+          <option value="year">Sort: Year</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Year</th><th>GPA</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="empty" hidden>No students found.</p>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
